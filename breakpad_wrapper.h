@@ -19,10 +19,16 @@
 #ifndef __BREAKPAD_WRAPPER__
 #define __BREAKPAD_WRAPPER__
 
+#include<stddef.h>
+#include<stdint.h>
 #ifdef __cplusplus
 extern "C"
 {
 #endif//__cplusplus
+#define DEFAULT_VISIBILITY __attribute__((visibility("default")))
+DEFAULT_VISIBILITY void breakpad_AddMappingInfo(char *name, char *identifier,
+                                                size_t identifer_length, uintptr_t start_address,
+                                                size_t mapping_size, size_t file_offset);
 void breakpad_ExceptionHandler(void);
 void breakpad_autoconstruct(void);
 #ifdef __cplusplus

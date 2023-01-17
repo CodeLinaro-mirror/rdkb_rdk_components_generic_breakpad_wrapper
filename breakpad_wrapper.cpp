@@ -32,6 +32,18 @@ static bool breakpadDumpCallback(const google_breakpad::MinidumpDescriptor& desc
         return succeeded;
 }
 
+static google_breakpad::ExceptionHandler* excHandler = NULL;
+
+void breakpad_AddMappingInfo(char *name, char *identifier,
+                             size_t identifier_size, uintptr_t start_address,
+                             size_t mapping_size,size_t file_offset)
+{
+         if (excHandler) {
+                uint8_t id[sizeof(MDGUID)] = {0};
+                memcpy(id, identifier, std::min(sizeof(MDGUID), identifier_size));
+                excHandler->AddMappingInfo(name,id,start_address,mapping_size,file_offset);
+        }
+}
 
 void breakpad_ExceptionHandler()
 
@@ -40,7 +52,6 @@ void breakpad_ExceptionHandler()
 #ifdef _DEBUG_
         printf("\t\t\t\t ********ENTER breakpad_ExceptionHandler****************** \n");
 #endif
-	static google_breakpad::ExceptionHandler* excHandler = NULL;
 #ifdef MINIDUMP_RDKV
 	const char *minidump_path = "/opt/secure/minidumps";
         FILE *fp;
